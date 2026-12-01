@@ -40,21 +40,21 @@ class Server:
         return self.__indexed_dataset
 
     def get_hyper_index(self, index: int = None, page_size: int = 10) -> Dict:
-            indexed_data = self.indexed_dataset()
-            max_index = max(indexed_data.keys()) if indexed_data else 0
-            assert isinstance(index, int) and 0 <= index <= max_index
+        indexed_data = self.indexed_dataset()
+        max_index = max(indexed_data.keys()) if indexed_data else 0
+        assert isinstance(index, int) and 0 <= index <= max_index
 
-            data = []
-            next_index = index
+        data = []
+        next_index = index
 
-            while len(data) < page_size and next_index <= max_index:
-                if next_index in indexed_data:
-                    data.append(indexed_data[next_index])
-                next_index += 1
+        while len(data) < page_size and next_index <= max_index:
+            if next_index in indexed_data:
+                data.append(indexed_data[next_index])
+            next_index += 1
 
-            return {
-                 "index": index,
-                 "next_index": next_index,
-                 "page_size": len(data),
-                 "data": data,
-            }
+        return {
+            "index": index,
+            "next_index": next_index,
+            "page_size": len(data),
+            "data": data,
+        }
