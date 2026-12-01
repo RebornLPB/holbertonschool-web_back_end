@@ -40,6 +40,7 @@ class Server:
         return self.__indexed_dataset
 
     def get_hyper_index(self, index: int = None, page_size: int = 10) -> Dict:
+        """Return a dictionary with deletion-resilient pagination data."""
         indexed_data = self.indexed_dataset()
         max_index = max(indexed_data.keys()) if indexed_data else 0
         assert isinstance(index, int) and 0 <= index <= max_index
