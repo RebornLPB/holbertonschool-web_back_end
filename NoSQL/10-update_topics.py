@@ -1,0 +1,9 @@
+"""Changes all topics of a school document based on the name."""
+
+def update_topics(mongo_collection, name, topics):
+    """Change all topics of the mongo collection, based on the name."""
+    query = mongo_collection.update_many(
+        { "name": name},
+        { "$set": { "topics": topics } }
+    )
+    return query
