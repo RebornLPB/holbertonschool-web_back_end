@@ -1,3 +1,5 @@
-export default class ClassRoom(maxStudentsSize) {
-  const _maxStudentsSize = maxStudentsSize;
+export default class ClassRoom {
+  constructor(maxStudentsSize) {
+    this._maxStudentsSize = maxStudentsSize;
+  }
 }
