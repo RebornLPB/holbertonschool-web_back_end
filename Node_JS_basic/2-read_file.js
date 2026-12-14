@@ -13,7 +13,7 @@ function countStuddents(path) {
   const lines = data.trim().split('\n').filter((line) => line.trim() !== '');
   const students = lines.slice(1);
 
-  console.log('Number of students: ${students.length}');
+  console.log(`Number of students: ${students.length}`);
 
   const fields = {};
 
