@@ -1,4 +1,3 @@
-const { count } = require('console');
 const fs = require('fs');
 
 function countStuddents(path) {
@@ -26,7 +25,7 @@ function countStuddents(path) {
       fields[field] = [];
     }
     fields[field].push(firstname);
-  })
+  });
 
   Object.keys(fields).forEach((field) => {
     const list = fields[field].join(', ');
